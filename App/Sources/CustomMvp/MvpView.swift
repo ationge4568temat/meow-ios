@@ -217,14 +217,14 @@ struct MvpQuickInfoCards: View {
         HStack(spacing: 16) {
             buildInfoItem(
                 iconName: "shield.fill",
-                title: "防护状态",
+                title: "防护",
                 value: isStart ? "已开启" : "未开启",
                 isActive: isStart
             )
 
             buildInfoItem(
                 iconName: "cpu",
-                title: "内核状态",
+                title: "引擎",
                 value: coreStatusText,
                 isActive: isStart
             )
