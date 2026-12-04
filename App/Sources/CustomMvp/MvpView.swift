@@ -71,7 +71,7 @@ struct MvpHeaderBar: View {
                 }
             }
         } message: {
-            Text("此功能或导致无法联网，需验证密码")
+            Text("此功能或导致无法联网，需验证密码。")
         }
     }
 
