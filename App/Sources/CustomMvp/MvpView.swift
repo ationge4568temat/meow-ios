@@ -328,10 +328,12 @@ struct MvpProfileCard: View {
 
     @State private var urlInput: String = ""
     var isInputFocused: FocusState<Bool>.Binding
-    @State private var versionStr: String = "v0"
 
     private var versionDisplay: String {
-        "版本：\(versionStr)\(mvpManager.ruleProvidersVersionSuffix)"
+        MvpVersionChecker.computeVersionString(
+            yamlContent: activeProfile?.yamlContent,
+            ruleProvidersSuffix: mvpManager.ruleProvidersVersionSuffix
+        )
     }
 
     private var hasProfile: Bool {
@@ -353,25 +355,6 @@ struct MvpProfileCard: View {
         } else {
             return date.formatted(.dateTime.month(.twoDigits).day(.twoDigits).hour().minute())
         }
-    }
-
-    nonisolated private static func parseRuleCount(from yaml: String?) -> String {
-        guard let yaml else { return "v0" }
-        var count = 0
-        var inRules = false
-        yaml.enumerateLines { line, stop in
-            let trimmed = line.trimmingCharacters(in: .whitespaces)
-            if trimmed.hasPrefix("rules:") {
-                inRules = true
-            } else if inRules {
-                if trimmed.hasPrefix("-") {
-                    count += 1
-                } else if !trimmed.isEmpty && !trimmed.hasPrefix("#") {
-                    stop = true
-                }
-            }
-        }
-        return "v\(count)"
     }
 
     var body: some View {
@@ -400,9 +383,6 @@ struct MvpProfileCard: View {
                 .strokeBorder(MvpTheme.cardBorder, lineWidth: 0.5)
         )
         .shadow(color: Color.black.opacity(0.02), radius: 12, x: 0, y: 3)
-        .task(id: activeProfile?.lastUpdated) {
-            versionStr = Self.parseRuleCount(from: activeProfile?.yamlContent)
-        }
     }
 
     private func buildProfileHeader() -> some View {
@@ -647,30 +627,50 @@ struct MvpView: View {
         }
         .preferredColorScheme(.light)
         .task(id: actualProfile?.id) {
-            MvpView.log.info("MvpView task loaded with profile: \(actualProfile?.name ?? "nil", privacy: .public), checking auto-update...")
+            MvpView.log.info(
+                "MvpView task loaded with profile: \(actualProfile?.name ?? "nil", privacy: .public), syncing config..."
+            )
+            MvpVersionConfigManager.shared.loadFromStorage(fallbackUrl: actualProfile?.url)
+            if let url = actualProfile?.url, !url.isEmpty {
+                MvpVersionConfigManager.shared.saveApiBaseUrl(from: url)
+            }
+            Task { await MvpVersionConfigManager.shared.syncFromRemoteIfNeeded() }
             await mvpManager.checkAutoUpdate(appModel: appModel, activeProfile: actualProfile)
         }
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .active {
-                MvpView.log.info("ScenePhase became active, checking auto-update...")
-                Task {
-                    await mvpManager.checkAutoUpdate(appModel: appModel, activeProfile: actualProfile)
-                }
+                MvpView.log.info("ScenePhase became active, syncing version config and checking auto-update...")
+                Task { await MvpVersionConfigManager.shared.syncFromRemoteIfNeeded() }
+                Task { await mvpManager.checkAutoUpdate(appModel: appModel, activeProfile: actualProfile) }
             }
         }
         .onChange(of: appModel.vpnManager.stage) { _, stage in
             if stage == .connected {
-                Task {
-                    try? await Task.sleep(for: .seconds(1.0))
-                    await mvpManager.fetchRuleProviderCounts()
-                }
+                mvpManager.schedulePostConnectVerification(
+                    appModel: appModel,
+                    activeProfile: actualProfile,
+                    delay: .seconds(1)
+                )
+            } else {
+                mvpManager.cancelPostConnectVerification()
             }
         }
         .onAppear {
             if appModel.vpnManager.stage == .connected {
-                Task { await mvpManager.fetchRuleProviderCounts() }
+                mvpManager.schedulePostConnectVerification(
+                    appModel: appModel,
+                    activeProfile: actualProfile,
+                    delay: .zero
+                )
             }
         }
+        .modifier(
+            MvpVersionAlertModifier(
+                appModel: appModel,
+                activeProfile: actualProfile,
+                mvpManager: mvpManager
+            )
+        )
         .fileExporter(
             isPresented: $showingLogExporter,
             document: logExportDocument,
