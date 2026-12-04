@@ -444,7 +444,7 @@ extension MvpManager {
     func schedulePostConnectVerification(
         appModel: AppModel,
         activeProfile: Profile?,
-        delay: Duration = .seconds(1)
+        delay: Duration = .milliseconds(600)
     ) {
         cancelPostConnectVerification()
         postConnectVerifyTask = Task {

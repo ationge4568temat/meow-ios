@@ -649,7 +649,7 @@ struct MvpView: View {
                 mvpManager.schedulePostConnectVerification(
                     appModel: appModel,
                     activeProfile: actualProfile,
-                    delay: .seconds(1)
+                    delay: .milliseconds(600)
                 )
             } else {
                 mvpManager.cancelPostConnectVerification()
