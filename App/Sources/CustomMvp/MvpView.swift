@@ -194,6 +194,7 @@ struct MvpStatusHero: View {
                 .transition(.opacity)
                 .animation(.easeInOut(duration: 0.2), value: appModel.vpnManager.stage)
         }
+        .geometryGroup()
     }
 }
 
@@ -270,6 +271,7 @@ struct MvpQuickInfoCards: View {
                 .strokeBorder(MvpTheme.cardBorder, lineWidth: 0.5)
         )
         .shadow(color: Color.black.opacity(0.02), radius: 12, x: 0, y: 3)
+        .geometryGroup()
     }
 }
 
@@ -383,6 +385,7 @@ struct MvpProfileCard: View {
                 .strokeBorder(MvpTheme.cardBorder, lineWidth: 0.5)
         )
         .shadow(color: Color.black.opacity(0.02), radius: 12, x: 0, y: 3)
+        .geometryGroup()
     }
 
     private func buildProfileHeader() -> some View {
@@ -417,6 +420,7 @@ struct MvpProfileCard: View {
             } else if activeProfile != nil {
                 Button(action: {
                     MvpView.log.info("Collapse profile input button tapped")
+                    isInputFocused.wrappedValue = false
                     withAnimation(.snappy) {
                         mvpManager.showInputArea = false
                     }
@@ -600,6 +604,7 @@ struct MvpView: View {
                                 .id("ProfileCard")
                             }
                             .padding(.bottom, 16)
+                            .geometryGroup()
                         }
                         .padding(.horizontal, 20)
                         .frame(maxWidth: 600)
