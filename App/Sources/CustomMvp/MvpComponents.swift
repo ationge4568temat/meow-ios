@@ -32,23 +32,24 @@ struct MvpHeaderBar: View {
                 Button(action: {
                     onExportLogs()
                 }, label: {
-                    ZStack(alignment: .center) {
-                        Image(systemName: "doc.plaintext")
-                            .font(.subheadline)
-                            .foregroundStyle(MvpTheme.textSecondary)
-                            .opacity(exportingLogs ? 0 : 0.7)
-
-                        ProgressView()
-                            .progressViewStyle(.circular)
-                            .scaleEffect(0.8) // 匹配 16pt 菊花 (20 * 0.8 = 16)，消除小数像素错位
-                            .opacity(exportingLogs ? 1 : 0)
-                    }
-                    .animation(.easeInOut(duration: 0.2), value: exportingLogs)
-                    .frame(width: 32, height: 36) // 宽度由 36 缩小至 32，使图标中心向右平移 2pt (距屏幕 36pt)，完美对齐下方卡片内按钮的右外边框！
-                    .contentShape(Rectangle())
+                    Image(systemName: "doc.plaintext")
+                        .font(.subheadline)
+                        .foregroundStyle(MvpTheme.textSecondary)
+                        .opacity(exportingLogs ? 0 : 0.7)
+                        .overlay {
+                            ProgressView()
+                                .progressViewStyle(.circular)
+                                .scaleEffect(0.8) // 匹配 16pt 菊花 (20 * 0.8 = 16)，消除小数像素错位
+                                .opacity(exportingLogs ? 1 : 0)
+                        }
+                        .animation(.easeInOut(duration: 0.2), value: exportingLogs)
+                        .frame(width: 36, height: 36, alignment: .trailing)
+                        .padding(.trailing, 8)
+                        .contentShape(Rectangle())
                 })
                 .buttonStyle(.plain)
                 .disabled(exportingLogs)
+                .padding(.trailing, -8) // 向右外扩 8pt 点击热区至 44×36，同时保持图标视觉右边缘对齐下方卡片 20pt 外右边界
             }
         }
         .frame(height: 36)
