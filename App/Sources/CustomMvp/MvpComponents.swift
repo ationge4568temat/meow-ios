@@ -216,14 +216,14 @@ struct MvpQuickInfoCards: View {
     var body: some View {
         HStack(spacing: 16) {
             buildInfoItem(
-                iconName: "checkmark.shield.fill",
+                iconName: "checkmark.shield",
                 title: "防护",
                 value: isStart ? "已生效" : "未生效",
                 isActive: isStart
             )
 
             buildInfoItem(
-                iconName: "cpu.fill",
+                iconName: "cpu",
                 title: "引擎",
                 value: coreStatusText,
                 isActive: isStart
