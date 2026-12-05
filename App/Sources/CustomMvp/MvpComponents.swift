@@ -193,6 +193,8 @@ struct MvpStatusHero: View {
                 .transition(.opacity)
                 .animation(.easeInOut(duration: 0.2), value: appModel.vpnManager.stage)
         }
+        // 锁定容器满宽，避免副标题文案长短变化导致 VStack 宽度伸缩，配合 geometryGroup 时引起开关轨道水平抖动
+        .frame(maxWidth: .infinity)
         .geometryGroup()
     }
 }
