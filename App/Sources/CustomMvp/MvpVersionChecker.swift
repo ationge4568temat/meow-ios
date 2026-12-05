@@ -407,6 +407,7 @@ struct MvpVersionAlertModifier: ViewModifier {
             switch state {
             case let .intercepted(rule):
                 Button(rule.actionButtonText) { handleInterceptAction(rule) }
+                    .keyboardShortcut(.defaultAction)
             case .incompleteRules:
                 Button("立即同步") {
                     if let profile = activeProfile {
@@ -415,6 +416,7 @@ struct MvpVersionAlertModifier: ViewModifier {
                         }
                     }
                 }
+                .keyboardShortcut(.defaultAction)
             }
         } message: { state in
             switch state {
