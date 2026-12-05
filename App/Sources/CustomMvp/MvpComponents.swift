@@ -216,7 +216,7 @@ struct MvpQuickInfoCards: View {
     var body: some View {
         HStack(spacing: 16) {
             buildInfoItem(
-                iconName: "checkmark.shield",
+                iconName: isStart ? "checkmark.shield" : "shield",
                 title: "防护",
                 value: isStart ? "已生效" : "未生效",
                 isActive: isStart
