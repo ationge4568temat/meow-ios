@@ -55,7 +55,7 @@ struct MvpHeaderBar: View {
         }
         .frame(height: 36)
         .alert("切换高级模式", isPresented: $showingPasswordPrompt) {
-            SecureField("输入密码", text: $passwordInput)
+            SecureField("密码", text: $passwordInput)
             Button("取消", role: .cancel) {}
             Button("确认") {
                 if passwordInput == "fkad666" {
