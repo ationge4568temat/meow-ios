@@ -90,7 +90,7 @@ final class MvpManager {
 
         if appModel.vpnManager.stage.isActive && appModel.vpnManager.stage != .connected {
             Self.log.info("toggleConnection ignored: VPN is in transition stage: \(String(describing: appModel.vpnManager.stage), privacy: .public)")
-            showToast("服务状态切换中，请稍候...", type: .info, duration: 1.5)
+            showToast("状态切换中，请稍候...", type: .info, duration: 1.5)
             return
         }
 
