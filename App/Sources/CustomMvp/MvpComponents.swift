@@ -33,9 +33,10 @@ struct MvpHeaderBar: View {
                     onExportLogs()
                 }, label: {
                     Image(systemName: "doc.plaintext")
-                        .font(.subheadline)
-                        .foregroundStyle(MvpTheme.textSecondary)
-                        .opacity(exportingLogs ? 0 : 0.7)
+                        .font(.subheadline.weight(.medium))
+                        .symbolRenderingMode(.monochrome)
+                        .foregroundStyle(MvpTheme.textMuted)
+                        .opacity(exportingLogs ? 0 : 1)
                         .overlay {
                             ProgressView()
                                 .progressViewStyle(.circular)
@@ -215,14 +216,14 @@ struct MvpQuickInfoCards: View {
     var body: some View {
         HStack(spacing: 16) {
             buildInfoItem(
-                iconName: "shield.fill",
+                iconName: "checkmark.shield.fill",
                 title: "防护",
-                value: isStart ? "已开启" : "未开启",
+                value: isStart ? "已生效" : "未生效",
                 isActive: isStart
             )
 
             buildInfoItem(
-                iconName: "cpu",
+                iconName: "cpu.fill",
                 title: "引擎",
                 value: coreStatusText,
                 isActive: isStart
@@ -242,7 +243,7 @@ struct MvpQuickInfoCards: View {
 
                 Image(systemName: iconName)
                     .font(.subheadline.weight(.semibold))
-                    .symbolRenderingMode(.hierarchical)
+                    .symbolRenderingMode(.monochrome)
                     .foregroundStyle(iconColor)
             }
 
@@ -296,7 +297,7 @@ struct MvpActionButton: View {
                 ZStack(alignment: .center) {
                     Image(systemName: systemImage)
                         .font(iconFont)
-                        .symbolRenderingMode(.hierarchical)
+                        .symbolRenderingMode(.monochrome)
                         .opacity(isLoading ? 0 : 1)
 
                     ProgressView()

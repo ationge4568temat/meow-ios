@@ -75,8 +75,8 @@ struct MvpProfileCard: View {
     private func buildProfileHeader() -> some View {
         HStack(alignment: .center) {
             Label("配置文件", systemImage: "square.stack.3d.up")
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(MvpTheme.textPrimary)
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(MvpTheme.textPrimary)
 
             Spacer()
 
@@ -157,7 +157,7 @@ struct MvpProfileCard: View {
                     }
                 }, label: {
                     Image(systemName: "doc.on.clipboard")
-                        .font(.subheadline)
+                        .font(.subheadline.weight(.medium))
                         .foregroundStyle(MvpTheme.textSecondary)
                         .frame(width: 32, height: 32)
                         .contentShape(Rectangle())
