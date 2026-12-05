@@ -84,7 +84,7 @@ final class MvpManager {
 
         if appModel.vpnManager.stage == .stopping {
             Self.log.info("toggleConnection ignored: VPN is currently disconnecting.")
-            showToast("正在断开服务，请稍候...", type: .info, duration: 1.5)
+            showToast("正在停止服务，请稍候...", type: .info, duration: 1.5)
             return
         }
 
@@ -141,7 +141,7 @@ final class MvpManager {
                     }
                 } catch {
                     Self.log.error("Failed to start VPN: \(error.localizedDescription, privacy: .public)")
-                    showToast("启动防追踪失败: \(error.localizedDescription)", type: .error)
+                    showToast("启动失败: \(error.localizedDescription)", type: .error)
                 }
             }
 
