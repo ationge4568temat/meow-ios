@@ -157,7 +157,7 @@ struct MvpProfileCard: View {
                     }
                 }, label: {
                     Image(systemName: "doc.on.clipboard")
-                        .font(.subheadline.weight(.regular))
+                        .font(.subheadline.weight(.light))
                         .foregroundStyle(MvpTheme.textSecondary)
                         .frame(width: 32, height: 32)
                         .contentShape(Rectangle())

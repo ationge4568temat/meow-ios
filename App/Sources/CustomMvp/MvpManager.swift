@@ -84,7 +84,7 @@ final class MvpManager {
 
         if appModel.vpnManager.stage == .stopping {
             Self.log.info("toggleConnection ignored: VPN is currently disconnecting.")
-            showToast("正在停止服务，请稍候...", type: .info, duration: 1.5)
+            showToast("正在停止，请稍候...", type: .info, duration: 1.5)
             return
         }
 

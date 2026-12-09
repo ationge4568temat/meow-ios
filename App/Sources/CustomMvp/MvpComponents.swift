@@ -33,7 +33,7 @@ struct MvpHeaderBar: View {
                     onExportLogs()
                 }, label: {
                     Image(systemName: "doc.plaintext")
-                        .font(.subheadline.weight(.regular))
+                        .font(.subheadline.weight(.light))
                         .symbolRenderingMode(.monochrome)
                         .foregroundStyle(MvpTheme.textMuted)
                         .opacity(exportingLogs ? 0 : 1)
